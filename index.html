@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Click Sound</title>
+
+  <script type="module"
+    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      background: white;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    model-viewer {
+      width: 100vw;
+      height: 100vh;
+      background: white;
+      pointer-events: none; /* модель нельзя трогать */
+    }
+
+    /* слой для клика */
+    .click-layer {
+      position: fixed;
+      inset: 0;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D модель -->
+  <model-viewer
+    src="model.glb"
+
+    auto-rotate
+    auto-rotate-delay="0"
+    rotation-per-second="20deg"
+
+    interaction-prompt="none"
+    environment-image="neutral"
+    shadow-intensity="0"
+    exposure="1"
+
+    loading="eager">
+  </model-viewer>
+
+  <!-- звук -->
+  <audio id="clickSound" src="sound.mp3" preload="auto"></audio>
+
+  <!-- прозрачный слой для клика -->
+  <div class="click-layer" id="clickLayer"></div>
+
+  <script>
+    const layer = document.getElementById("clickLayer");
+    const sound = document.getElementById("clickSound");
+
+    layer.addEventListener("click", () => {
+      sound.currentTime = 0; // каждый раз с начала
+      sound.play();
+    });
+  </script>
+
+</body>
+</html>
